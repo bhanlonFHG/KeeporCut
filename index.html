@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precedent Session - FHG Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1916;--ink2:#6b6860;--ink3:#a8a69f;--paper:#f7f5f0;--paper2:#eeebe4;--paper3:#e0dcd3;--gold:#b8965a;--keep:#2d5a3d;--keep-bg:#e8f2ec;--cut:#8b2635;--cut-bg:#f5e8ea;--maybe:#4a5568;--maybe-bg:#eef0f4;--r:6px;--tr:all .2s cubic-bezier(.4,0,.2,1)}
+body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+
+/* INTRO */
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem}
+.display{font-family:"Cormorant Garamond",serif;font-size:clamp(2.6rem,6vw,4.8rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem}
+.display em{font-style:italic;color:var(--gold)}
+.body-text{font-size:15px;line-height:1.7;color:var(--ink2);max-width:520px;margin-bottom:2.5rem}
+.inst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:560px;margin-bottom:2rem;text-align:left}
+.inst-card{background:var(--paper2);border-radius:var(--r);padding:1rem 1.2rem}
+.inst-verb{font-size:12px;font-weight:500;letter-spacing:.05em;margin-bottom:.35rem}
+.v-keep{color:var(--keep)}.v-cut{color:var(--cut)}.v-maybe{color:var(--maybe)}
+.inst-body{font-size:12px;color:var(--ink2);line-height:1.5}
+.btn-primary{background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif;font-size:14px;font-weight:500;letter-spacing:.04em;padding:.9rem 2.4rem;border:none;border-radius:var(--r);cursor:pointer;transition:var(--tr)}
+.btn-primary:hover{background:var(--gold)}
+
+/* SORT */
+#sort{display:none;min-height:100vh}
+.hdr{background:var(--paper);border-bottom:1px solid var(--paper3);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.hdr-logo{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:400;letter-spacing:.02em}
+.prog-wrap{flex:1;max-width:260px;margin:0 1.5rem}
+.prog-lbl{font-size:11px;color:var(--ink3);margin-bottom:4px;display:flex;justify-content:space-between}
+.prog-bar{height:2px;background:var(--paper3);border-radius:1px;overflow:hidden}
+.prog-fill{height:100%;background:var(--gold);transition:width .4s ease}
+.skip-btn{font-size:12px;color:var(--ink3);background:none;border:none;cursor:pointer;font-family:"DM Sans",sans-serif}
+.skip-btn:hover{color:var(--ink)}
+.stage{padding:1.5rem;max-width:700px;margin:0 auto}
+.counter{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.prompt{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:300;margin-bottom:.35rem;line-height:1.3}
+.hint{font-size:13px;color:var(--ink2);margin-bottom:1.1rem;line-height:1.5}
+.img-wrap{position:relative;border-radius:10px;overflow:hidden;margin-bottom:1.1rem;background:var(--paper2)}
+.img-wrap img{width:100%;height:360px;object-fit:cover;display:block;transition:opacity .4s ease;opacity:0}
+.img-wrap img.loaded{opacity:1}
+.img-spinner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink3)}
+.img-spinner.hidden{display:none}
+.img-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(26,25,22,.78));padding:2rem 1rem .75rem;display:flex;justify-content:space-between;align-items:flex-end}
+.img-name{font-family:"Cormorant Garamond",serif;font-size:15px;font-weight:400;color:#f7f5f0;line-height:1.2}
+.img-cat-badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#f7f5f0;padding:4px 10px;border-radius:20px;white-space:nowrap;margin-left:10px;flex-shrink:0}
+.action-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.85rem}
+.abtn{padding:.85rem .5rem;border-radius:var(--r);border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:var(--tr);display:flex;flex-direction:column;align-items:center;gap:3px}
+.akey{font-size:10px;opacity:.45;font-weight:400}
+.a-keep{background:var(--keep-bg);border-color:var(--keep);color:var(--keep)}
+.a-keep:hover,.a-keep.active{background:var(--keep);color:#fff}
+.a-cut{background:var(--cut-bg);border-color:var(--cut);color:var(--cut)}
+.a-cut:hover,.a-cut.active{background:var(--cut);color:#fff}
+.a-maybe{background:var(--maybe-bg);border-color:var(--maybe);color:var(--maybe)}
+.a-maybe:hover,.a-maybe.active{background:var(--maybe);color:#fff}
+.note-row{display:flex;gap:8px}
+.note-in{flex:1;font-family:"DM Sans",sans-serif;font-size:13px;color:var(--ink);background:var(--paper2);border:1px solid var(--paper3);border-radius:var(--r);padding:.55rem .9rem;outline:none;transition:var(--tr)}
+.note-in:focus{border-color:var(--gold)}
+.note-in::placeholder{color:var(--ink3)}
+.btn-next{background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:500;padding:.6rem 1.4rem;border:none;border-radius:var(--r);cursor:pointer;transition:var(--tr);white-space:nowrap}
+.btn-next:hover{background:var(--gold)}
+
+/* RESULTS */
+#results{display:none;padding:2rem;max-width:860px;margin:0 auto}
+.res-hdr{text-align:center;margin-bottom:2.5rem;padding-top:2rem}
+.res-title{font-family:"Cormorant Garamond",serif;font-size:2.6rem;font-weight:300;margin-bottom:.5rem}
+.res-sub{font-size:14px;color:var(--ink2)}
+.copy-bar{background:white;border:0.5px solid var(--paper3);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.copy-bar-text{font-size:13px;color:var(--ink2);line-height:1.5}
+.copy-bar-text strong{color:var(--ink);display:block;margin-bottom:2px}
+.copy-btn{background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:500;padding:.6rem 1.4rem;border:none;border-radius:var(--r);cursor:pointer;transition:var(--tr);white-space:nowrap;flex-shrink:0}
+.copy-btn:hover{background:var(--gold)}
+.copy-btn.copied{background:var(--keep)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2rem}
+.col-hdr{display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+.dot{width:8px;height:8px;border-radius:50%}
+.d-keep{background:var(--keep)}.d-cut{background:var(--cut)}.d-maybe{background:var(--maybe)}
+.col-lbl{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.l-keep{color:var(--keep)}.l-cut{color:var(--cut)}.l-maybe{color:var(--maybe)}
+.col-cnt{margin-left:auto;font-size:11px;color:var(--ink3)}
+.r-thumb{border-radius:var(--r);overflow:hidden;margin-bottom:5px;background:var(--paper2)}
+.r-thumb img{width:100%;height:80px;object-fit:cover;display:block}
+.r-name{font-size:11px;color:var(--ink2);margin-bottom:2px;line-height:1.3}
+.r-cat{font-size:10px;color:var(--ink3);margin-bottom:3px}
+.r-note{font-size:11px;color:var(--ink3);font-style:italic;margin-bottom:10px}
+.r-gap{margin-bottom:10px}
+.patterns{background:var(--paper2);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
+.pat-title{font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:400;margin-bottom:.85rem}
+.tag{display:inline-block;background:var(--paper3);color:var(--ink2);font-size:12px;padding:4px 12px;border-radius:20px;margin:3px}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-bottom:3rem}
+.btn-outline{background:none;color:var(--ink);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:500;padding:.7rem 1.6rem;border:1px solid var(--paper3);border-radius:var(--r);cursor:pointer;transition:var(--tr)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade{animation:fadeIn .35s ease}
+@media(max-width:600px){.inst-grid{grid-template-columns:1fr}.res-grid{grid-template-columns:1fr}.abtn{font-size:12px;padding:.75rem .3rem}.copy-bar{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="eyebrow">Design Discovery &mdash; FHG Builders</div>
+  <h1 class="display">What draws<br><em>your eye?</em></h1>
+  <p class="body-text">Twenty-three real homes spanning the full range of residential architectural traditions. React quickly and honestly &mdash; first instinct, not analysis. There are no right answers.</p>
+  <div class="inst-grid">
+    <div class="inst-card"><div class="inst-verb v-keep">Keep</div><div class="inst-body">Something resonates &mdash; a feeling, a material, a quality of space</div></div>
+    <div class="inst-card"><div class="inst-verb v-cut">Cut</div><div class="inst-body">Not you. Does not feel right for your life or home</div></div>
+    <div class="inst-card"><div class="inst-verb v-maybe">Maybe</div><div class="inst-body">One element interests you but not the whole picture</div></div>
+  </div>
+  <p style="font-size:12px;color:var(--ink3);margin-bottom:1.5rem">Keyboard shortcuts: K = Keep &nbsp;&middot;&nbsp; M = Maybe &nbsp;&middot;&nbsp; X = Cut &nbsp;&middot;&nbsp; Enter = Next</p>
+  <button class="btn-primary" onclick="startSession()">Begin the session</button>
+</div>
+
+<div id="sort">
+  <div class="hdr">
+    <div class="hdr-logo">FHG Builders</div>
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span id="prog-lbl">Image 1 of 23</span><span id="prog-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <button class="skip-btn" onclick="showResults()">Skip to results</button>
+  </div>
+  <div class="stage">
+    <div class="counter" id="counter">01 / 23</div>
+    <div class="prompt" id="prompt"></div>
+    <div class="hint" id="hint"></div>
+    <div class="img-wrap">
+      <div class="img-spinner" id="spinner">Loading...</div>
+      <img id="main-img" src="" alt="Architectural precedent photograph">
+      <div class="img-caption">
+        <div class="img-name" id="img-name"></div>
+        <div class="img-cat-badge" id="img-cat"></div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="abtn a-keep" id="b-keep" onclick="vote('keep')">Keep<span class="akey">K</span></button>
+      <button class="abtn a-maybe" id="b-maybe" onclick="vote('maybe')">Maybe<span class="akey">M</span></button>
+      <button class="abtn a-cut" id="b-cut" onclick="vote('cut')">Cut<span class="akey">X</span></button>
+    </div>
+    <div class="note-row">
+      <input class="note-in" id="note-in" placeholder="What caught your eye, or what bothers you... (optional)" maxlength="200">
+      <button class="btn-next" onclick="nextImage()">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="results">
+  <div class="res-hdr fade">
+    <div class="eyebrow">Session complete</div>
+    <h2 class="res-title">Your instincts,<br><em>mapped.</em></h2>
+    <p class="res-sub" id="res-sub"></p>
+  </div>
+  <div class="copy-bar">
+    <div class="copy-bar-text">
+      <strong>Share results with your architect</strong>
+      Copy a plain-text summary to your clipboard, then paste into an email.
+    </div>
+    <button class="copy-btn" id="copy-btn" onclick="copyResults()">Copy results to clipboard</button>
+  </div>
+  <div class="res-grid">
+    <div><div class="col-hdr"><div class="dot d-keep"></div><div class="col-lbl l-keep">Keeping</div><div class="col-cnt" id="n-keep"></div></div><div id="list-keep"></div></div>
+    <div><div class="col-hdr"><div class="dot d-maybe"></div><div class="col-lbl l-maybe">Maybe</div><div class="col-cnt" id="n-maybe"></div></div><div id="list-maybe"></div></div>
+    <div><div class="col-hdr"><div class="dot d-cut"></div><div class="col-lbl l-cut">Cut</div><div class="col-cnt" id="n-cut"></div></div><div id="list-cut"></div></div>
+  </div>
+  <div class="patterns">
+    <div class="pat-title">Patterns in your keeps</div>
+    <div id="pat-tags"></div>
+    <p id="pat-note" style="font-size:13px;color:var(--ink2);margin-top:.85rem;line-height:1.6"></p>
+  </div>
+  <div class="res-actions">
+    <button class="btn-outline" onclick="resetApp()">Start over</button>
+  </div>
+</div>
+
+<script>
+var IMAGES = [{"id": 1, "file": "images/01-pacific-nw-log-estate.jpg", "label": "Pacific Northwest Log Estate", "category": "Rustic Timber", "theme": ["log", "timber", "rustic", "forest", "warm", "natural", "handcrafted", "organic"], "prompt": "Heavy log construction glowing from within, surrounded by old-growth forest. Does this feeling of being embedded in nature appeal to you?", "hint": "This is about material honesty and craft. The logs are not decorative, they are the structure. The warmth is earned, not applied."}, {"id": 2, "file": "images/02-craftsman-mountain-lodge.jpg", "label": "Craftsman Mountain Lodge", "category": "Mountain Craftsman", "theme": ["stone", "timber", "craftsman", "pitched roof", "warm", "lodge", "traditional", "detailed"], "prompt": "Stone base, heavy timber framing, layered gabled rooflines. Elevated craftsman tradition at mountain scale. Familiar or expected?", "hint": "Notice the stone-to-timber transition at the base. This material hierarchy is a defining move. Does the complexity feel rich or busy?"}, {"id": 3, "file": "images/03-gamble-house-arts-crafts.jpg", "label": "Gamble House \u2014 Arts and Crafts", "category": "Arts and Crafts", "theme": ["shingle", "craftsman", "timber", "horizontal", "detailed", "warm", "traditional", "overhanging eaves"], "prompt": "The pinnacle of American Arts and Crafts. Shingle-clad, deeply shaded, every detail handcrafted. Masterful or fussy?", "hint": "Greene and Greene designed every element of this house. The question is whether this level of detail reads as richness or noise."}, {"id": 4, "file": "images/04-modern-farmhouse.jpg", "label": "Modern Farmhouse", "category": "Contemporary Farmhouse", "theme": ["farmhouse", "board and batten", "white", "gable", "metal roof", "clean", "modern", "simple"], "prompt": "Board-and-batten, twin gables, standing seam metal roof. The contemporary farmhouse at its most direct. Honest simplicity or overexposed trend?", "hint": "This style dominates the current market. The question is whether the simplicity and material palette genuinely reflect how you live."}, {"id": 5, "file": "images/05-cape-cod-cottage.jpg", "label": "Cape Cod Cottage", "category": "New England Vernacular", "theme": ["cottage", "cape cod", "pitched", "charming", "modest", "traditional", "garden", "informal"], "prompt": "A Cape Cod cottage nestled in its garden. Modest, deeply rooted, unpretentious. Does this scale and informality feel right, or too small?", "hint": "This is about proportion and approachability. Ask yourself: do I want a home that whispers or one that speaks?"}, {"id": 6, "file": "images/06-montana-mountain-lodge.jpg", "label": "Montana Mountain Lodge", "category": "Luxury Mountain Rustic", "theme": ["stone", "timber", "rustic", "mountain", "lodge", "pitched", "warm", "glowing", "landscape"], "prompt": "Stone, heavy timber, slate roof. A serious mountain lodge at dusk, glowing against the peaks. Does this gravitas and material weight resonate?", "hint": "Mass and materiality say permanence. Notice how the structure is exposed under the covered terrace. Inside and outside merge."}, {"id": 7, "file": "images/07-olson-kundig-cascade.jpg", "label": "Olson Kundig \u2014 Cascade Mountain Home", "category": "Mountain Modern", "theme": ["weathered steel", "modern", "horizontal", "mountain", "snow", "minimal", "pavilion", "precise"], "prompt": "Weathering steel, flat planes, pure geometry in deep snow. Industrial precision meeting wild landscape. Does this tension excite you?", "hint": "The Cor-ten steel rusts to warm brown over time. The flat roof carries snow intentionally. One material, one gesture, infinite landscape."}, {"id": 8, "file": "images/08-ridgeline-modern.jpg", "label": "Ridgeline Modern", "category": "Mountain Modern", "theme": ["wood cladding", "glass", "view", "cantilevered", "hillside", "modern", "dramatic", "landscape"], "prompt": "Wood-clad volumes cantilevered over a mountain ridge at dusk. Inside and outside fused by a full glass wall. Does this drama feel right for daily living?", "hint": "This house is fully committed to its view. Do you want to live in the landscape or look at it?"}, {"id": 9, "file": "images/09-glass-pavilion-meadow.jpg", "label": "Glass Pavilion \u2014 Mountain Meadow", "category": "Contemporary Glass Pavilion", "theme": ["glass", "horizontal", "stone", "minimal", "open plan", "view", "floating", "meadow", "modern"], "prompt": "A thin glass pavilion floating above a mountain meadow. Stone base, full-height glass, a flat roof barely touching the landscape. Serene or exposed?", "hint": "The most minimal approach in the set. Almost no wall, maximum view. Every season becomes part of the room."}, {"id": 10, "file": "images/10-brazilian-fazenda.jpg", "label": "Brazilian Fazenda", "category": "Tropical Vernacular", "theme": ["red ochre", "tropical", "lush", "garden", "pool", "traditional", "warm", "colorful"], "prompt": "Ochre-washed walls, vine-covered facades, a mirror pool in a lush valley. Does this loose, landscape-integrated quality appeal?", "hint": "This is about the relationship between architecture and garden. They are equally weighted. The house is a backdrop for the landscape."}, {"id": 11, "file": "images/11-aspen-hillside-stone-glass.jpg", "label": "Aspen Hillside \u2014 Stone and Glass", "category": "Luxury Mountain Modern", "theme": ["stone", "glass", "modern", "hillside", "view", "snow", "warm", "Colorado", "luxury"], "prompt": "Stone and glass embedded in a snowy Colorado hillside. Substantial, warm-lit, commanding the valley below. Does this combination of mass and transparency feel right?", "hint": "This house uses stone not just as cladding but as structure. The mass reads as if the house grew from the hillside."}, {"id": 12, "file": "images/12-wyoming-ranch-lodge.jpg", "label": "Wyoming Ranch Lodge", "category": "Ranch Timber Frame", "theme": ["timber frame", "ranch", "horizontal", "reflected", "landscape", "pastoral", "warm", "rustic", "spread"], "prompt": "A low, spreading timber lodge reflected in still water at dusk. Connected to the land, not above it. Does this horizontal, pastoral quality resonate?", "hint": "This house earns its site by spreading across it rather than rising above it. The covered porch is as important as the interior."}, {"id": 13, "file": "images/13-aspen-chalet-timber-frame.jpg", "label": "Aspen Chalet \u2014 Heavy Timber Frame", "category": "Alpine Timber Frame", "theme": ["timber frame", "aspen", "exposed structure", "alpine", "snow", "craft", "gable", "heavy timber"], "prompt": "Exposed heavy timber frame at gable end, snow-loaded, intricate joinery visible. Pure alpine structural expression. Does exposed structure as ornament appeal?", "hint": "The timber frame IS the architecture here. There is no cladding hiding the structure. This is about celebrating how a building stands up."}, {"id": 14, "file": "images/14-traditional-stone-tudor.jpg", "label": "Traditional Stone Tudor", "category": "Traditional Tudor", "theme": ["stone", "traditional", "pitched", "gable", "formal", "suburban", "classic", "symmetrical"], "prompt": "Cut stone facade, steep gables, standing seam bays. Traditional American Tudor at its most composed. Does this formality and permanence appeal?", "hint": "This style prioritizes the street facade and formal composition. Does that formality match how you actually arrive home and live?"}, {"id": 15, "file": "images/15-craftsman-bungalow.jpg", "label": "Craftsman Bungalow", "category": "Craftsman Bungalow", "theme": ["craftsman", "bungalow", "shingle", "porch", "warm", "neighborhood", "approachable", "classic"], "prompt": "A well-loved craftsman bungalow at dusk. Deep porch, stone columns, warm windows. Neighborhood presence without pretension. Does this approachability feel right?", "hint": "The deep porch creates a transitional space between public street and private interior. This is a house that participates in its neighborhood."}, {"id": 16, "file": "images/16-country-estate-clapboard.jpg", "label": "Country Estate \u2014 White Clapboard", "category": "American Country Estate", "theme": ["white", "clapboard", "horizontal", "pastoral", "estate", "symmetrical", "pond", "formal", "traditional"], "prompt": "A long, low white clapboard estate reflected in a pond. Composed, pastoral, quietly confident. Does this understated American classicism feel like home?", "hint": "This is about horizontality and landscape. The house spreads rather than rises. It fits its land rather than commanding it."}, {"id": 17, "file": "images/17-colonial-saltbox.jpg", "label": "Colonial Saltbox", "category": "Early American Colonial", "theme": ["colonial", "saltbox", "shingle", "historic", "spare", "simple", "severe", "traditional", "chimney"], "prompt": "A 17th-century saltbox in winter. Spare, severe, deeply American. Does this radical simplicity and material honesty speak to you, or is it too austere?", "hint": "Architecture reduced to pure necessity. No ornament. The chimney is the center of gravity."}, {"id": 18, "file": "images/18-single-story-glass-pavilion.jpg", "label": "Single-Story Glass Pavilion", "category": "Contemporary Pavilion", "theme": ["flat roof", "glass", "single story", "indoor-outdoor", "minimal", "modern", "garden", "open", "horizontal"], "prompt": "A single-story glass pavilion opening fully to the garden. Flat roof, continuous glazing, indoor and outdoor on the same plane. Does living at grade like this appeal?", "hint": "There is no step, no frame. The garden is the room. The dark flat roof becomes a thin lid over the landscape."}, {"id": 19, "file": "images/19-palm-springs-midcentury.jpg", "label": "Palm Springs Mid-Century Modern", "category": "Desert Mid-Century", "theme": ["mid-century", "horizontal", "pool", "desert", "shade", "warm", "curved", "casual", "California"], "prompt": "Palm Springs mid-century. Curved volumes, a lap pool, mountain backdrop, deep shade. Casual, climate-adapted luxury. Does this relaxed modernism feel right?", "hint": "The pool, the shade, the horizontal forms are all climate logic. The architecture extends the outdoor room as the primary living space."}, {"id": 20, "file": "images/20-new-england-coastal-shingle.jpg", "label": "New England Coastal Shingle", "category": "Coastal Shingle Style", "theme": ["shingle", "coastal", "copper roof", "traditional", "charming", "porch", "detailed", "New England", "warm"], "prompt": "Weathered shingle, copper-patinated bays, dormers, a welcoming porch. New England coastal tradition refined. Enduringly classic or too familiar?", "hint": "This style has genuine longevity. The materials age beautifully. Is classic timeless or simply expected?"}, {"id": 21, "file": "images/21-aspen-log-chalet.jpg", "label": "Aspen Log Chalet", "category": "Rocky Mountain Log", "theme": ["log", "aspen", "rustic", "snow", "warm", "covered porch", "mountain", "cozy", "handcrafted"], "prompt": "A hand-hewn log chalet buried in Aspen snow, covered porch laden with fresh snowfall. Does this warmth and rusticity feel like escape or like home?", "hint": "There is an important distinction: is this a retreat you visit, or a primary residence? Log construction at this scale carries a particular lifestyle commitment."}, {"id": 22, "file": "images/22-robie-house-prairie.jpg", "label": "Robie House \u2014 Prairie Style", "category": "Prairie Organic Modern", "theme": ["Prairie", "horizontal", "brick", "cantilevered", "organic", "Wright", "warm", "layered", "linear"], "prompt": "Frank Lloyd Wright Robie House. Dramatically cantilevered brick planes, deep overhangs, horizontal to the earth. Does this organic modernism feel timeless?", "hint": "Every horizontal line is intentional. Wright was pulling the building into the prairie. Form and climate are inseparable."}, {"id": 23, "file": "images/23-dark-timber-forest-retreat.jpg", "label": "Dark Timber Forest Retreat", "category": "Contemporary Dark Timber", "theme": ["dark timber", "charred", "modern", "forest", "glass", "bold", "vertical", "retreat", "dramatic"], "prompt": "Charred dark timber, black steel, glowing glass in a pine forest. Contemporary and site-specific. Does a dark exterior feel bold and appropriate, or too stark?", "hint": "The dark cladding absorbs into the forest rather than announcing itself. The warm interior light creates maximum contrast."}];
+
+var cur=0,votes={},notes={},curVote=null;
+
+function startSession(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("sort").style.display="block";
+  showImg(0);
+  document.addEventListener("keydown",handleKey);
+}
+
+function handleKey(e){
+  if(document.activeElement===document.getElementById("note-in"))return;
+  if(e.key==="k"||e.key==="K")vote("keep");
+  else if(e.key==="m"||e.key==="M")vote("maybe");
+  else if(e.key==="x"||e.key==="X")vote("cut");
+  else if(e.key==="Enter"&&curVote)nextImage();
+}
+
+function showImg(idx){
+  if(idx>=IMAGES.length){showResults();return;}
+  var img=IMAGES[idx];
+  cur=idx; curVote=votes[img.id]||null;
+  document.getElementById("counter").textContent=String(idx+1).padStart(2,"0")+" / "+IMAGES.length;
+  document.getElementById("prompt").textContent=img.prompt;
+  document.getElementById("hint").textContent=img.hint;
+  document.getElementById("img-cat").textContent=img.category;
+  document.getElementById("img-name").textContent=img.label;
+  document.getElementById("note-in").value=notes[img.id]||"";
+  var el=document.getElementById("main-img");
+  var sp=document.getElementById("spinner");
+  el.classList.remove("loaded");
+  sp.classList.remove("hidden");
+  el.onload=function(){sp.classList.add("hidden");el.classList.add("loaded");};
+  el.onerror=function(){sp.textContent="Image could not load";};
+  el.src=img.file;
+  var pct=Math.round(idx/IMAGES.length*100);
+  document.getElementById("prog-fill").style.width=pct+"%";
+  document.getElementById("prog-lbl").textContent="Image "+(idx+1)+" of "+IMAGES.length;
+  document.getElementById("prog-pct").textContent=pct+"%";
+  updateBtns();
+}
+
+function vote(v){
+  votes[IMAGES[cur].id]=v; curVote=v; updateBtns();
+}
+
+function updateBtns(){
+  ["keep","maybe","cut"].forEach(function(v){
+    document.getElementById("b-"+v).classList.toggle("active",curVote===v);
+  });
+}
+
+function nextImage(){
+  var note=document.getElementById("note-in").value.trim();
+  if(note)notes[IMAGES[cur].id]=note;
+  curVote=null; showImg(cur+1);
+}
+
+function showResults(){
+  document.removeEventListener("keydown",handleKey);
+  document.getElementById("sort").style.display="none";
+  document.getElementById("results").style.display="block";
+  var keeps=IMAGES.filter(function(i){return votes[i.id]==="keep";});
+  var maybes=IMAGES.filter(function(i){return votes[i.id]==="maybe";});
+  var cuts=IMAGES.filter(function(i){return votes[i.id]==="cut";});
+  var unsorted=IMAGES.filter(function(i){return !votes[i.id];});
+  document.getElementById("res-sub").textContent=keeps.length+" kept / "+maybes.length+" maybe / "+cuts.length+" cut / "+unsorted.length+" unsorted";
+  document.getElementById("n-keep").textContent=keeps.length;
+  document.getElementById("n-maybe").textContent=maybes.length;
+  document.getElementById("n-cut").textContent=cuts.length;
+  renderList("list-keep",keeps);
+  renderList("list-maybe",maybes);
+  renderList("list-cut",cuts);
+  renderPatterns(keeps,cuts);
+}
+
+function renderList(id,items){
+  var el=document.getElementById(id);
+  if(!items.length){el.innerHTML="<p style=\"font-size:12px;color:var(--ink3);padding:.5rem 0\">None</p>";return;}
+  var html="";
+  items.forEach(function(img){
+    var note=notes[img.id]?"<div class=\"r-note\">&ldquo;"+notes[img.id]+"&rdquo;</div>":"<div class=\"r-gap\"></div>";
+    html+="<div class=\"r-thumb\"><img src=\""+img.file+"\" alt=\""+img.label+"\"></div>"
+        +"<div class=\"r-name\">"+img.label+"</div>"
+        +"<div class=\"r-cat\">"+img.category+"</div>"+note;
+  });
+  el.innerHTML=html;
+}
+
+function renderPatterns(keeps,cuts){
+  var tc={};
+  keeps.forEach(function(i){(i.theme||[]).forEach(function(t){tc[t]=(tc[t]||0)+1;});});
+  var cutTc={};
+  cuts.forEach(function(i){(i.theme||[]).forEach(function(t){cutTc[t]=(cutTc[t]||0)+1;});});
+  var sorted=Object.entries(tc).sort(function(a,b){return b[1]-a[1];}).slice(0,12);
+  document.getElementById("pat-tags").innerHTML=sorted.map(function(e){
+    return "<span class=\"tag\">"+e[0]+" x"+e[1]+"</span>";
+  }).join("");
+  var top=sorted.slice(0,5).map(function(x){return x[0];});
+  var avoided=Object.entries(cutTc).sort(function(a,b){return b[1]-a[1];}).slice(0,3).map(function(x){return x[0];});
+  var note="";
+  if(top.length)note="The keeps cluster around: "+top.join(", ")+".";
+  if(avoided.length)note+=" The cuts suggest an aversion to: "+avoided.join(", ")+".";
+  if(note)note+=" Bring these patterns to your architect session.";
+  document.getElementById("pat-note").textContent=note||"Sort more images to detect patterns.";
+}
+
+function buildSummaryText(){
+  var keeps=IMAGES.filter(function(i){return votes[i.id]==="keep";});
+  var maybes=IMAGES.filter(function(i){return votes[i.id]==="maybe";});
+  var cuts=IMAGES.filter(function(i){return votes[i.id]==="cut";});
+  var lines=[
+    "PRECEDENT SESSION RESULTS",
+    "FHG Builders -- Design Discovery",
+    "Date: "+(new Date().toLocaleDateString()),
+    "----------------------------------------",
+    "",
+    "KEEP ("+keeps.length+")"
+  ];
+  keeps.forEach(function(i){lines.push("  + "+i.label+" ["+i.category+"]");if(notes[i.id])lines.push("    Note: "+notes[i.id]);});
+  lines.push("");
+  lines.push("MAYBE ("+maybes.length+")");
+  maybes.forEach(function(i){lines.push("  ? "+i.label+" ["+i.category+"]");if(notes[i.id])lines.push("    Note: "+notes[i.id]);});
+  lines.push("");
+  lines.push("CUT ("+cuts.length+")");
+  cuts.forEach(function(i){lines.push("  - "+i.label+" ["+i.category+"]");if(notes[i.id])lines.push("    Note: "+notes[i.id]);});
+  var tc={};
+  keeps.forEach(function(i){(i.theme||[]).forEach(function(t){tc[t]=(tc[t]||0)+1;});});
+  var top=Object.entries(tc).sort(function(a,b){return b[1]-a[1];}).slice(0,6).map(function(x){return x[0];});
+  if(top.length){lines.push("");lines.push("THEME CLUSTERS");lines.push("  "+top.join(", "));}
+  return lines.join("\n");
+}
+
+function copyResults(){
+  var text=buildSummaryText();
+  var btn=document.getElementById("copy-btn");
+  function success(){
+    btn.textContent="Copied!";btn.classList.add("copied");
+    setTimeout(function(){btn.textContent="Copy results to clipboard";btn.classList.remove("copied");},2500);
+  }
+  navigator.clipboard.writeText(text).then(success).catch(function(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.cssText="position:fixed;opacity:0;top:0;left:0";
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");
+    document.body.removeChild(ta);success();
+  });
+}
+
+function resetApp(){
+  votes={};notes={};cur=0;curVote=null;
+  document.getElementById("results").style.display="none";
+  document.getElementById("intro").style.display="flex";
+}
+</script>
+</body>
+</html>
